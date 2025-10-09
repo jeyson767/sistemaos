@@ -86,7 +86,7 @@ export function OrdersDashboard() {
       <div className="flex justify-between items-center">
         <h2 className="text-2xl font-bold">Dashboard de Órdenes</h2>
         <div className="flex gap-2">
-          <Button onClick={() => reportGenerator.generatePDF()} variant="outline">
+          <Button onClick={() => reportGenerator.generatePDF()} variant="outline">    
             <FileText className="h-4 w-4 mr-2" />
             Exportar PDF
           </Button>
