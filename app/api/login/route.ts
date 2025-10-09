@@ -27,10 +27,18 @@ export async function POST(req: Request) {
       );
     }
 
+    // Verificar si el usuario es administrador
+    const isAdmin = user.categoria === "admin";
+
     // Respuesta exitosa sin enviar contraseña
     return NextResponse.json({
       success: true,
-      user: { nombre: user.nombre, email: user.email, categoria: user.categoria },
+      user: {
+        nombre: user.nombre,
+        email: user.email,
+        categoria: user.categoria,
+        isAdmin, // Indicar si es administrador
+      },
     });
   } catch (error: any) {
     console.error("❌ Error en login:", error.message);
