@@ -642,8 +642,8 @@ export const reportGenerator = {
   },
 
   calculateProgress(details: ServiceOrderDetail[]) {
-    const totalOrdered = details.reduce((sum, detail) => sum + Number(detail.quantity_ordered), 0)
-    const totalReceived = details.reduce((sum, detail) => sum + Number(detail.quantity_received), 0)
+    const totalOrdered = details.reduce((sum, detail) => sum + detail.quantity_ordered, 0)
+    const totalReceived = details.reduce((sum, detail) => sum + detail.quantity_received, 0)
     return totalOrdered > 0 ? (totalReceived / totalOrdered) * 100 : 0
-  }
+  },
 }
